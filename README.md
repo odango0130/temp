@@ -9,6 +9,9 @@ It intentionally does not contain datasets, checkpoints, or benchmark results.
 - `external/libavif-private-73fe76bd-src.tar.gz`
   - Source snapshot of `C:\forGit\libavif-private`
   - Commit: `73fe76bd6d21c8a132319e8f6dcfde060d434f02`
+- `external/libwebp-odango-872547e7-src.tar.gz`
+  - Source snapshot of `C:\forGit\libwebp-odango`
+  - Commit: `872547e77e9347d205f919e12ec3f022d563ab9e`
 - `letter_work/scripts/`
   - Fair pipeline benchmark scripts
   - Preprocess breakdown scripts
@@ -16,7 +19,7 @@ It intentionally does not contain datasets, checkpoints, or benchmark results.
 - `letter_work/include/avif/avif.h`
   - Header used to compile AVIF wrapper `.so` files against `libavif_quantized.so`
 - `prebuilt/libwebpdecoder.so`
-  - WebP decoder binary used in the latest fair benchmark
+  - Fallback/reference copy only. Final measurements should use the RunPod-built `.so`.
 
 ## RunPod Usage
 
@@ -58,6 +61,10 @@ Do not accept AVIF results unless these files exist and include hashes for:
 - `letter_work/scripts/avif_coeff_decode_wrapper.c`
 - `letter_work/tools/libavif_rgb_decode.so`
 - `letter_work/tools/libavif_coeff_decode.so`
+
+`runpod_prepare.sh` also builds WebP from source and prints the SHA256 of:
+
+- `/workspace/bench_webp/data/tools/libwebpdecoder.so`
 
 Optional WebP rerun:
 
