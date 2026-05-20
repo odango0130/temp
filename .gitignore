@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+letter_work/results/
+letter_work/tools/
+data/
+*.pt
+*.pth
+*.onnx
